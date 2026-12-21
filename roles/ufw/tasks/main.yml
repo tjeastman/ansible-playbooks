@@ -4,3 +4,15 @@
   ansible.builtin.apt:
     name: ufw
     state: present
+
+- name: configure UFW for SSH access
+  become: yes
+  community.general.ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+
+- name: enable UFW
+  become: yes
+  community.general.ufw:
+    state: enabled
