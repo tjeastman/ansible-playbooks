@@ -1,0 +1,8 @@
+---
+- name: install cryptsetup packages
+  become: yes
+  ansible.builtin.apt:
+    name:
+      - cryptsetup
+      - cryptsetup-bin
+    state: present

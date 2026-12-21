@@ -1,0 +1,6 @@
+---
+- name: install cryptsetup-initramfs package
+  become: yes
+  ansible.builtin.apt:
+    name: cryptsetup-initramfs
+    state: present

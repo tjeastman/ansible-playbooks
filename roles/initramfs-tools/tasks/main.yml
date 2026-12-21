@@ -1,0 +1,20 @@
+---
+- name: install initramfs-tools and related packages
+  become: yes
+  ansible.builtin.apt:
+    name:
+      - initramfs-tools
+      - initramfs-tools-bin
+      - initramfs-tools-core
+    state: present
+
+- name: configure initramfs networking
+  become: yes
+  ansible.builtin.lineinfile:
+    path: /etc/initramfs-tools/initramfs.conf
+    regexp: "^IP="
+    line: "IP=::::{{ initramfs_tools_hostname }}::{{ initramfs_tools_autoconf }}:::"
+  notify: update initramfs
+  when:
+    - initramfs_tools_networking is defined
+    - initramfs_tools_networking | bool

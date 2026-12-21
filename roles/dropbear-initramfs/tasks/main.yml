@@ -1,0 +1,30 @@
+---
+- name: install dropbear-initramfs package
+  become: yes
+  ansible.builtin.apt:
+    name: dropbear-initramfs
+    state: present
+
+- name: add dropbear options
+  become: yes
+  ansible.builtin.lineinfile:
+    path: /etc/dropbear/initramfs/dropbear.conf
+    regexp: '^#?\s*DROPBEAR_OPTIONS'
+    line: 'DROPBEAR_OPTIONS="{{ dropbear_initramfs_options }}"'
+    state: present
+  notify: update initramfs
+
+- name: set dropbear authorized_keys file permissions
+  become: yes
+  ansible.builtin.file:
+    path: /etc/dropbear/initramfs/authorized_keys
+    state: touch
+    mode: '0600'
+
+- name: add key to dropbear authorized_key file
+  become: yes
+  ansible.builtin.lineinfile:
+    path: /etc/dropbear/initramfs/authorized_keys
+    line: "{{ dropbear_initramfs_key_content }}"
+    state: present
+  notify: update initramfs
